@@ -29,6 +29,7 @@ Use [$project-tool-fit](skills/engineering/project-tool-fit/SKILL.md) to find wh
 | [git-cleanup](skills/engineering/git-cleanup/SKILL.md) | Automatically clean finished local Git work, with model review of uncertain items and a concise findings report. |
 | [git-workflow](skills/engineering/git-workflow/SKILL.md) | Prepare isolated task branches, PRs to main, verified releases, and clear local/PR/merged/deployed handoffs. |
 | [google-rust-guidelines](skills/engineering/google-rust-guidelines/SKILL.md) | Apply Google's Rust guidance to implementation, API design, and review while respecting project conventions and platform-specific exceptions.                                                                              |
+| [ux-intent](skills/engineering/ux-intent/SKILL.md) | Shape or review how people understand an interface, make decisions, and complete tasks, with research-backed references. |
 | [web-ui-accessibility](skills/engineering/web-ui-accessibility/SKILL.md)     | Design, improve, or audit reusable website sections, page layouts, consistency, usability, and WCAG 2.2 AA accessibility. Invoke explicitly with `$web-ui-accessibility`.                                                  |
 | [website-analytics](skills/engineering/website-analytics/SKILL.md)           | Set up or migrate Cloudflare Web Analytics, verify collection and private-page exclusions, and optionally connect search visibility reports. [Research and alternatives](research/website-analytics-skills-2026-11-06.md). |
 
