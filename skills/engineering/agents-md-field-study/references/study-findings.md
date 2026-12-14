@@ -37,10 +37,4 @@ The article's eight-item self-check is: at least one explicit don't; commit/PR c
 
 The suggested template orders concise sections for project overview, structure, setup/build, testing, style, Git workflow, and boundaries. It uses concrete commands and paths; recommends both full-suite and focused test commands; links deeper documentation rather than duplicating it; and includes project-specific prohibitions around tests, unrelated changes, dependencies, secrets, and reporting failures. The article advises replacing placeholders, deleting inapplicable material, and tailoring the result.
 
-## Application guidance
-
-- Prefer verified commands, paths, and project facts over template placeholders.
-- A rule's value depends on this repository. Recommend boundaries when they address a real risk or recurring mistake; avoid generic prohibition padding.
-- Where a topic is already covered by a canonical doc or config, link to it instead of copying content that can drift.
-- Keep root guidance useful across the project; place genuinely local guidance in nested files when the repo already uses that pattern.
-- Explain evidence and tradeoffs so the project owner can choose. Do not present prevalence as proof of best practice.
+Keep root guidance useful across the project; place genuinely local guidance in nested files when the repo already uses that pattern.
