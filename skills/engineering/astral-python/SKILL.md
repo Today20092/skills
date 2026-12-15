@@ -5,31 +5,19 @@ description: Build and maintain Python projects with Astral's uv, Ruff, and ty t
 
 # Astral Python projects
 
-Use the complete Astral toolchain for Python: uv for environments, dependencies, packaging, and execution; Ruff for formatting and linting; and ty for type checking. New projects use all three. Existing projects keep established non-Astral quality gates unless the task explicitly includes migrating them.
+Use the complete Astral toolchain for Python: uv for environments, dependencies, packaging, and execution; Ruff for formatting and linting; and ty for type checking. New projects use all three.
 
 ## Read the project
 
-Inspect `pyproject.toml`, `uv.lock`, the README, task scripts, and CI configuration relevant to the request. Preserve the project's Python versions, dependency groups, commands, and configured quality tools. Classify the work as creating a new project, maintaining an Astral project, or migrating an existing project before changing its toolchain.
+Inspect `pyproject.toml`, `uv.lock`, the README, task scripts, and CI configuration relevant to the request. Preserve the project's Python versions, dependency groups, and commands. Classify the work as creating a new project, maintaining an Astral project, or migrating an existing project before changing its toolchain.
+
+Preserve the configured formatter, linter, and type checker unless the task includes migrating them. Before replacing Black, Flake8, isort, mypy, Pyright, or another gate, account for its rules, suppressions, plugins, CI integration, and supported Python version; migrate configuration and verify equivalent coverage before removing it.
 
 ## Run with uv
 
-Route Python environments, dependencies, execution, and tools through uv:
+Run every Python command through `uv run`; add packages with `uv add`.
 
-| Task | Command |
-|---|---|
-| Run a script | `uv run script.py` |
-| Run a module | `uv run -m module` |
-| Run a project command | `uv run <command>` |
-| Add dependencies | `uv add pkg` |
-| Add development dependencies | `uv add --dev pkg` |
-| Import requirements | `uv add -r requirements.txt` |
-| Remove dependencies | `uv remove pkg` |
-| Sync the environment | `uv sync` |
-| Create an environment | `uv venv` |
-| Run a one-off tool | `uvx tool` |
-| Install a persistent tool | `uv tool install tool` |
-
-Use `uv run` for project tools so they run in the project environment. Use `uvx` for an ad hoc tool evaluation; add a development dependency when the project or CI needs a reproducible version.
+Use `uvx` for an ad hoc tool evaluation; add a development dependency when the project or CI needs a reproducible version.
 
 ## Check with Ruff and ty
 
@@ -44,7 +32,9 @@ uv run ruff check .
 uv run ty check
 ```
 
-For an existing project missing one or more quality tools, evaluate the missing Astral tool with `uvx`, then pin and configure it when adoption is in scope:
+Expose one check command that runs the format check, lint, ty and tests, for example a `scripts/check.py` run with `uv run`. CI and agents run that command.
+
+For an existing project missing one or more quality tools, evaluate the missing Astral tool with `uvx`. Pin a missing tool only when the task is setup or migration; otherwise report the uvx result:
 
 ```text
 uvx ruff format --check .
@@ -52,6 +42,4 @@ uvx ruff check .
 uvx ty check
 ```
 
-When maintaining an existing project, preserve its configured formatter, linter, and type checker unless migration is requested. Before replacing Black, Flake8, isort, mypy, Pyright, or another gate, account for its rules, suppressions, plugins, CI integration, and supported Python version; migrate configuration and verify equivalent coverage before removing it.
-
-**Complete when:** New projects use uv, Ruff, and ty with reproducible pinned checks. Existing projects use their configured gates, or complete the requested migration without losing covered behavior. Dependency metadata remains consistent, and relevant tests and quality checks pass or their exact blockers are reported.
+Done when the check command passes and, for a new project or a migration, ruff and ty are in the dev dependency group and `uv.lock`.

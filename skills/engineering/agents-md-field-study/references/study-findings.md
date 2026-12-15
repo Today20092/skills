@@ -2,34 +2,11 @@
 
 Source: [What the 100 biggest GitHub repos put in their AGENTS.md files](https://www.coldtea.ai/blog/agents-md-field-study), Ohans Emmanuel, published August 21, 2026. Consult the source for the full study and copyable baseline.
 
-## What the study measured
+## What the study covers
 
-The author examined the root `AGENTS.md` files of the 100 most-starred public GitHub repositories (11.4 million combined stars) that had such a file. Files were fetched at HEAD on August 21, 2026; content analysis covers 99 non-empty files. Sections were classified using headings and keyword patterns, so individual percentages have some noise. This is a descriptive sample of large repositories, not evidence that any one rule causes better outcomes or applies to every project.
+The root `AGENTS.md` files of the 100 most-starred GitHub repositories that had one, read on August 21, 2026. It describes what large projects write; it does not show that any rule improves outcomes. These files work as operating manuals: orientation and verification make up about half their content.
 
-The study characterizes these files as operating manuals: project orientation and verification account for roughly half of the content. Architecture/structure (18.9%), testing/validation (17.2%), setup/build commands (12.8%), dedicated dos and don'ts (11.3%), Git/PR workflow (10.9%), and style/conventions (6.7%) were the largest named themes. Median length was 1,198 words, with a wide range (1 to 13,718); the article explicitly advises keeping its starter under two pages while tailoring it. Treat both figures as observations, not targets.
-
-## Topic prevalence
-
-Share of the 100 files addressing each topic, as reported by the article:
-
-| Topic | Repositories |
-| --- | ---: |
-| Explicit don't-rules | 86% |
-| Commit and PR guidelines | 79% |
-| Testing instructions | 74% |
-| Code style and linting | 73% |
-| Links to other docs | 73% |
-| CI and pre-commit checks | 71% |
-| Build and setup commands | 62% |
-| Project structure | 60% |
-| Security and secrets | 54% |
-| Fenced shell commands | 48% |
-| Names a specific agent | 48% |
-| Error-handling rules | 42% |
-| Monorepo or nested files | 40% |
-| Project overview | 36% |
-| Naming conventions | 33% |
-| Single-test command | 25% |
+Topics the files most often cover, most common first: explicit don't-rules, commit and PR guidelines, testing instructions, code style and linting, links to other docs, CI and pre-commit checks, build and setup commands, project structure, security and secrets. Less common: error-handling rules, naming conventions, and a single-test command. Use the list to spot a missing topic, not as a score.
 
 The article's eight-item self-check is: at least one explicit don't; commit/PR conventions; how to run tests; style/lint commands; required pre-PR checks; build/setup commands; project map; and a single-test command. These are prompts for a tailored review, not pass/fail requirements.
 
