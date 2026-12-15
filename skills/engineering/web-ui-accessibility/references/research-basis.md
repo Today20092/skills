@@ -34,7 +34,7 @@ Existing book understanding came from the local `refactoring-ui/references/book-
 
 ## Web semantics and accessibility sources
 
-Read the skill's [accessibility checklist](accessibility.md) for actual checks. The following explain how section design meets web requirements; the brands' implementations are not conformance references.
+Read the skill's [checks](../SKILL.md#build-it-right-first) and [testing guide](testing.md) for actual checks. The following explain how section design meets web requirements; the brands' implementations are not conformance references.
 
 | Source | Use |
 | --- | --- |

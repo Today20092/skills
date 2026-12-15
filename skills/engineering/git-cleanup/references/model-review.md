@@ -10,7 +10,7 @@ For each item, give one outcome and cite the relevant commit, PR, task, or path:
 | REMOVE recommendation | Evidence indicates completed duplicate work, or the user has identified an abandoned task. Disclose unique commits that would be discarded. |
 | ASK | Intent or ownership remains unclear after targeted inspection. |
 
-Compare apparently duplicate branches by commits and diffs. A similar name, age, missing upstream, successful push, or matching PR title is only a lead. For merged PRs, check the target base and head SHA against the current local tip; later local commits still need review. A closed PR alone does not establish that its work is disposable. Automatically apply script-proven finished work after stating the plan; reserve permission questions for discarding unmerged work or resolving unclear intent.
+Compare apparently duplicate branches by commits and diffs. A similar name, age, missing upstream, successful push, or matching PR title is only a lead. For merged PRs, check the target base and head SHA against the current local tip; later local commits still need review. A closed PR alone does not establish that its work is disposable.
 
 For clean worktrees, inspect available task/session records. Absence of a visible process does not prove inactivity. Ask about uncertain ownership before recommending removal. Keep dirty, locked, primary/current, and operation-in-progress worktrees; `--discard` does not override these checks.
 
@@ -18,4 +18,4 @@ Inspect extra folders only within the user's requested scope. Check whether they
 
 For an unmerged branch recommended for abandonment, record its full tip SHA and unique commit count, then include `--discard <branch>` in a new preview. Approval must cover losing that named branch's unique work. Apply the identical options and plan ID through the script. Treat changed state as a new plan.
 
-Resolve comparisons in the current session. If evidence or user intent is still missing, return ASK and retain the item.
+If evidence or user intent is still missing, return ASK and retain the item.

@@ -1,21 +1,67 @@
 ---
 name: everything-search
-description: "Route Everything work: search Windows files and folders, compose Everything 1.5 queries, manage bookmarks and filters, control tabs/columns/layout, or assess and build direct SDK3 integrations."
+description: >-
+  Everything (es.exe), the instant Windows file index: find files and folders on
+  this PC, measure folder sizes and find what is using disk space, compose
+  Everything 1.5 queries, manage bookmarks and filters, control the Everything
+  window, or build SDK3 integrations.
 ---
-
 # Everything Search
 
-Route each request before touching the local machine. Local index searches use the official `es.exe` client over IPC and return indexed paths without recursively scanning each drive.
+Everything indexes the names, sizes and dates of local drives. `es.exe` answers from that index in under a second, where a recursive walk (`Get-ChildItem -Recurse`, `du`, `find`) takes seconds to minutes.
 
 ## Route
 
-Classify the request before checking local prerequisites:
+- **Find files or folders:** **Search the index**.
+- **Folder sizes, largest items, disk space:** **Measure disk usage**.
+- **Write or explain a query:** **Compose a query**, which needs no local Everything or ES.
+- **Bookmarks or filters:** **Manage bookmarks and filters**.
+- **The Everything window:** **Control the Everything GUI**; ES cannot execute GUI search commands.
+- **SDK3 integration:** **Evaluate or build SDK3**.
 
-- **Compose or explain a query:** follow **Compose a query** and return the query. Local Windows, Everything, and ES installations are not required.
-- **Search the local index:** follow **Search the local index**.
-- **Manage bookmarks or filters:** follow **Manage bookmarks and filters**.
-- **Change the Everything GUI:** follow **Control the Everything GUI**. ES cannot execute GUI search commands.
-- **Evaluate or build an SDK3 integration:** follow **Evaluate or build SDK3**.
+## Search the index
+
+```powershell
+es.exe -argv -timeout 5000 -n 50 -json -size -date-modified -date-format 3 -path 'C:\Users\User\Documents' file: ext:pdf report
+```
+
+- Always cap results with `-n`: the default returns every match from millions of entries.
+- Pass `-argv` (PowerShell 7 and Git Bash) and give each search term its own single-quoted argument, so the shell leaves `| < > !` alone.
+- Scope with the switches `-path <dir>` (recursive) or `-parent <dir>` (direct children); both take paths with spaces as a normal quoted argument. A path with spaces inside a search term needs inner quotes: `'parent:"C:\Program Files"'`.
+- Select kind with `file:` or `folder:`. They work in every shell, whereas Git Bash rewrites `/a-d` and `/ad` into paths and returns nothing with exit 0.
+- Looking for project or personal files, add `'!path:\node_modules\' '!path:C:\Windows\'`: they hold most same-named matches.
+- Sort with `-sort-date-modified-descending`; count with `-get-result-count`; page with `-viewport-offset 50 -viewport-count 50` in place of `-n`; add columns with `-extension`, `-attributes`, `-date-created`.
+- With no matches, ES prints nothing and exits 0. `-no-result-error` turns that into exit 9.
+
+Check `$LASTEXITCODE` immediately and parse output only on 0. On another code, or empty, stale or duplicated results you did not expect, read [troubleshooting.md](references/troubleshooting.md) before declaring absence, and keep diagnosis read-only unless the user asks to change Everything's configuration.
+
+Excluded folders are absent from the index, including the user's Temp directory (where agent scratchpads live). The live list is `exclude_folders` in `%APPDATA%\Everything\Everything.ini`; use filesystem tools inside those. For file contents, narrow by path and extension here, then text-search the candidates; use `content:` only when the user asks.
+
+If `es.exe` is missing, offer the official [ES releases](https://github.com/voidtools/ES/releases) or `scripts/install-es.ps1`, and run the installer after the user agrees.
+
+The search is complete when the candidates answer the request, or a refined query plus the applicable troubleshooting checks return no match. Refine before raising the cap. Treat results as candidates: confirm a path exists before reading, editing, moving or deleting it.
+
+## Measure disk usage
+
+```powershell
+es.exe -argv -get-folder-size 'C:\path'                                                           # total bytes of a folder or drive
+es.exe -argv -n 20 -size -no-digit-grouping -sort-size-descending -parent 'C:\path' folder:       # largest direct subfolders
+es.exe -argv -n 20 -size -no-digit-grouping -sort-size-descending -path 'C:\path' file:           # largest files beneath it
+```
+
+These are logical bytes from the index. Hard links count once per link, so a drive or `C:\Windows` total can exceed the space actually used, and excluded folders are not counted.
+
+Use WizTree for allocated (on-disk) bytes, excluded folders, or a volume Everything does not index. It exports a CSV without admin rights, but then skips folders the user cannot open (such as `WindowsApps`, which Everything does count):
+
+```powershell
+$csv = Join-Path $env:TEMP "wiztree-$(Get-Random).csv"
+Start-Process 'C:\Program Files\WizTree\WizTree64.exe' -ArgumentList "`"C:\path`" /export=`"$csv`" /admin=0 /exportfiles=0 /exportmaxdepth=2 /sortby=2" -Wait
+Get-Content $csv | Select-Object -Skip 1 | ConvertFrom-Csv | Select-Object -First 20 'File Name', Size, Allocated
+```
+
+`/sortby=2` orders by allocated size; the skipped first line is a banner.
+
+The measurement is complete when the reported sizes name their measure (logical or allocated) and any excluded area that affects the answer.
 
 ## Compose a query
 
@@ -28,31 +74,6 @@ Classify the request before checking local prerequisites:
 3. Translate the request into the smallest query that covers every requested constraint. Verify version-sensitive terms against the relevant official source under **Documentation policy**.
 
 The query-composition branch is complete when the query covers every requested constraint and each version-sensitive term has been verified.
-
-## Search the local index
-
-1. Require Windows and a running Everything 1.5 instance.
-2. Resolve ES with `(Get-Command es.exe -ErrorAction SilentlyContinue).Source`.
-3. When ES is absent, offer two choices: install it manually from the official [ES releases](https://github.com/voidtools/ES/releases), or let the agent run `scripts/install-es.ps1`. Run the installer after explicit user permission, then resolve `es.exe` again before searching.
-4. Run `& $es -get-everything-version` and require a `1.5.*` response before using the 1.5 search-language references.
-5. Compose the query with **Compose a query**.
-6. Run ES from PowerShell. Pass each complete Everything term as a separate array item; keep phrases, grouped expressions, and preprocessor expressions intact. Add `-argv` under PowerShell 7 or later:
-
-    ```powershell
-    $es = (Get-Command es.exe -ErrorAction Stop).Source
-    $esArgs = @('-json', '-n', '50', '-size', '-date-modified', '-date-format', '3', 'report', 'ext:pdf', 'dm:thisyear')
-    if ($PSVersionTable.PSVersion.Major -ge 7) { $esArgs = @('-argv') + $esArgs }
-    $esOutput = & $es @esArgs
-    $esExitCode = $LASTEXITCODE
-    if ($esExitCode -ne 0) { throw "ES failed with exit code $esExitCode." }
-    $results = ($esOutput -join [Environment]::NewLine) | ConvertFrom-Json
-    ```
-
-7. Capture `$LASTEXITCODE` immediately after ES returns. On any nonzero code, keep the output unparsed and read [troubleshooting.md](references/troubleshooting.md). Parse JSON only after code 0, then report the most relevant full paths. Treat results as candidates: confirm a path still exists before reading, editing, moving, or deleting it.
-8. When results are unexpectedly empty, stale, or duplicated, read [troubleshooting.md](references/troubleshooting.md) before declaring absence. Keep diagnosis read-only unless the user asks to change Everything's configuration.
-9. Refine broad searches before increasing the 50-result cap. For human-facing document or media searches, exclude irrelevant tooling directories such as `.git` or `node_modules` when they dominate the results. Paginate only when needed with `-viewport-offset <offset> -viewport-count <count>`; omit `-n` on paged requests.
-
-The search is complete when the returned candidates answer the request, or a refined query and any applicable troubleshooting checks return no match.
 
 ## Manage bookmarks and filters
 
@@ -87,22 +108,6 @@ An SDK evaluation is complete when the ES-versus-SDK choice is justified and eve
 
 ## Documentation policy
 
-Use the local references first. When an exact function, modifier, preprocessor function, UI command, or SDK behavior is absent or version-sensitive, open only the official voidtools page linked at the bottom of the relevant reference and verify that item before composing or executing it. Treat the official page as authoritative and the local file as tested routing guidance.
+Use the local references first. When an exact function, modifier, preprocessor function, UI command, or SDK behavior is absent or version-sensitive, open only the official voidtools page linked at the bottom of the relevant reference and verify that item before composing or executing it. Treat the official page as authoritative and the local file as tested routing guidance. The references target Everything 1.5; check `es.exe -get-everything-version` when a documented term misbehaves.
 
 Result paths and requested metadata enter the agent conversation. Avoid searching sensitive locations or properties beyond what the user requested, and follow the active agent provider's privacy terms.
-
-## Useful ES options
-
-- Scope recursively: `-path 'C:\Users\Name\Documents'`
-- Files only: add `/a-d`
-- Folders only: add `/ad`
-- Sort newest first: `-sort-date-modified-descending`
-- Return a later page: `-viewport-offset 50 -viewport-count 50`
-- Request more columns: `-extension`, `-attributes`, `-date-created`, or `-date-accessed`
-
-Keep `-json` for machine-readable output. Keep every complete search term in the argument array so PowerShell does not interpret Everything operators such as `|`, `<`, or `>`. Preserve phrases, grouped expressions, and complete preprocessor expressions as single array items.
-
-## Failures and limits
-
-- Everything returns its index, so excluded or not-yet-indexed locations may be absent.
-- For file contents, first narrow by path/name/extension, then use a local text-search tool in the candidate directories. Use Everything `content:` only when the user explicitly wants it; content and unindexed metadata searches can touch disk and be slow.

@@ -2,11 +2,11 @@
 
 Written 2026-11-09 from general knowledge. Tool names here are leads: confirm current status, versions and flags in step 3 of the skill before recommending one.
 
-## Layers
+## Coverage areas
 
-Mark each layer covered, gap or not applicable. A layer is covered only when a check runs without a person and fails on a violation.
+Mark each area covered, gap or not applicable. An area is covered only when a check runs without a person and fails on a violation.
 
-| Layer | Drift it stops | Typical guardrail |
+| Area | Drift it stops | Typical guardrail |
 |---|---|---|
 | Format | Noisy diffs, style churn | One formatter owner per file type, in check mode |
 | Lint | Known bug patterns, framework misuse | Linter with framework rules |
@@ -15,18 +15,16 @@ Mark each layer covered, gap or not applicable. A layer is covered only when a c
 | Architecture | Imports across module seams, logic in the wrong layer | Dependency rules, custom structural rules |
 | Dead code and duplication | Parallel helpers, abandoned exports | Unused-code and copy detection |
 | Behavior | Regressions, tests that prove nothing | Single-run tests; mutation tests on hot modules |
-| Rendered product | Broken flows, inaccessible or shifted UI | Browser tests, accessibility engine, screenshots |
+| Rendered product | Broken flows, inaccessible or shifted UI | Browser tests, accessibility engine, screenshots; agents driving the app themselves with a feature map (`trust-ladder` skill, VERIFICATION.md) |
 | Dependencies | Stale or risky packages, unreproducible setups | Pinned tools, lockfile checks, update bot, scanner |
 | Enforcement | Checks skipped or weakened | See below |
 
 ## Enforcement
 
-A guardrail an agent can skip or weaken gives false confidence.
+A guardrail an agent can skip or weaken gives false confidence. The one check command, hooks in `.githooks/` and the CI gate follow `agent-ready` stages 3 and 4. This area also needs:
 
-- One command runs every check, and agent instructions name it.
-- Fast checks run in pre-commit or agent hooks; everything runs in CI.
 - Suppressions need a written reason, enforced by a lint rule where one exists, such as requiring a description on `@ts-expect-error`.
-- Changes to check configs get human review. Use CODEOWNERS or an agent hook where the project has them.
+- Changes to check configs get human review. Use CODEOWNERS where the project has it.
 
 ## Agent-usability test
 

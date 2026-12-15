@@ -98,6 +98,15 @@ with tempfile.TemporaryDirectory() as tmp:
         assert row("KEEP", name), name
     assert not any("branch main" in line for line in lines)
 
+    kept = run(repo, "--keep", "merged", "--keep", os.path.join(tmp, "wt-clean"))
+    assert kept.returncode == 0, kept.stderr
+    assert "KEEP   branch merged -- kept by --keep" in kept.stdout, kept.stdout
+    assert any(
+        "branch clean" in line and "kept by --keep" in line
+        for line in kept.stdout.splitlines()
+    ), kept.stdout
+    assert "REMOVE branch squash" in kept.stdout
+
     plan = preview.stdout.split("plan=")[1].split()[0]
     assert run(repo, "--apply", "deadbeef").returncode != 0
     commit(repo, "base-advanced")
