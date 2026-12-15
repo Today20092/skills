@@ -1,6 +1,10 @@
 ---
 name: web-design-system
-description: Token-based design system for websites: semantic color tokens, light and dark themes, layout primitives and their guardrails. Use when setting up or auditing one, adding dark mode or a theme toggle, unifying colors or tokens, or removing hard-coded colors.
+description: >-
+  Token-based design system for websites: semantic color tokens, light and dark
+  themes, layout primitives and their guardrails. Use when setting up or
+  auditing one, adding dark mode or a theme toggle, unifying colors or tokens,
+  or removing hard-coded colors.
 ---
 
 # Web design system
