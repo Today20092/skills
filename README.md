@@ -1,61 +1,81 @@
-# Personal Skills
+# Personal skills
 
-My reusable agent skills, organized by category. This repository is the maintained home for skills I create or adapt for my own workflows.
+Skills I create and adapt for my own engineering and productivity workflows.
+
+<p align="center">
+  <a href="#install"><img alt="Install with the Skills CLI" src="https://img.shields.io/badge/Install-Skills%20CLI-C4A7E7?style=for-the-badge&amp;logo=npm&amp;labelColor=493267"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-F4C98B?style=for-the-badge&amp;labelColor=75512B"></a>
+</p>
+
+<p align="center">
+  <strong><a href="#install">Install</a></strong> ·
+  <a href="#skills">Skills</a> ·
+  <a href="docs/contributing.md">Add a skill</a> ·
+  <a href="#license">License</a>
+</p>
 
 ## Install
 
-Browse the available skills:
+Install one skill with the [Skills CLI](https://github.com/vercel-labs/skills):
+
+```sh
+npx skills add Today20092/skills --skill git-cleanup
+```
+
+List every skill in this repository:
 
 ```sh
 npx skills add Today20092/skills --list
 ```
 
-Install one skill:
+Add `--global` to install a skill for all your projects. The installer asks which agent to install for; add `-a codex` to pick Codex without the prompt.
 
-```sh
-npx skills add Today20092/skills --skill everything-search
-```
+## Skills
 
-Add `--global` to install across projects. The installer lets you choose a supported agent; add `-a codex` to select Codex explicitly.
+Agents load a skill on their own when a task matches its description. Skills marked **by name** load only when you name them, for example `/web-ui-accessibility` in Claude Code or `$web-ui-accessibility` in Codex.
 
-## Engineering
+### Agent setup and guardrails
 
-Use [$project-tool-fit](skills/engineering/project-tool-fit/SKILL.md) to find where agents can drift in any stack, recommend the formatters, linters, type checks, tests and architecture rules that stop it, and apply the ones you pick. Includes [per-stack guardrails](skills/engineering/project-tool-fit/references/agent-guardrails.md) and [research covering all 68 public Oxc repositories](skills/engineering/project-tool-fit/references/oxc-and-foss-tool-fit.md).
+| Skill | What it does |
+| --- | --- |
+| [project-tool-fit](skills/engineering/project-tool-fit/SKILL.md) | Picks and sets up the formatters, linters, type checks, tests and architecture rules that keep a project correct when agents write the code. [Guardrails by stack](skills/engineering/project-tool-fit/references/agent-guardrails.md). |
+| [agent-facing-tools](skills/engineering/agent-facing-tools/SKILL.md) | Designs or reviews CLIs, MCP servers, APIs and agent docs whose user is a coding agent. |
+| [agents-md-field-study](skills/engineering/agents-md-field-study/SKILL.md) | **By name.** Reviews a project's `AGENTS.md` files for missing and outdated guidance, then applies the changes you choose. |
 
-| Skill                                                                        | Purpose                                                                                                                                                                                                                    |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [agent-facing-tools](skills/engineering/agent-facing-tools/SKILL.md) | Design or review CLIs, MCP servers, library and UI APIs, and agent docs whose user is a coding agent: fewer calls, fewer tokens, no human stepping in. |
-| [agents-md-field-study](skills/engineering/agents-md-field-study/SKILL.md)   | Review project agent instructions for missing and outdated guidance, then apply the improvements you select.                                                                                                               |
-| [astral-python](skills/engineering/astral-python/SKILL.md)                   | Build and maintain Python projects with Astral's uv, Ruff, and ty toolchain.                                                                                                                                               |
-| [git-cleanup](skills/engineering/git-cleanup/SKILL.md) | Automatically clean finished local Git work, with model review of uncertain items and a concise findings report. |
-| [git-workflow](skills/engineering/git-workflow/SKILL.md) | Prepare isolated task branches, PRs to main, verified releases, and clear local/PR/merged/deployed handoffs. |
-| [google-rust-guidelines](skills/engineering/google-rust-guidelines/SKILL.md) | Apply Google's Rust guidance to implementation, API design, and review while respecting project conventions and platform-specific exceptions.                                                                              |
-| [ux-intent](skills/engineering/ux-intent/SKILL.md) | Decide or review where controls go, what to show or hide, labels, empty states and flow steps, so people understand an interface and finish tasks. Research-backed references. |
-| [web-design-system](skills/engineering/web-design-system/SKILL.md) | Set up or audit a website's token-based design system: semantic light/dark tokens, flash-free theme switching, layout primitives, raw-color and contrast guardrails, and agent docs. |
-| [web-ui-accessibility](skills/engineering/web-ui-accessibility/SKILL.md)     | Design, improve, or audit reusable website sections, page layouts, consistency, usability, and WCAG 2.2 AA accessibility. Invoke explicitly with `$web-ui-accessibility`.                                                  |
-| [website-analytics](skills/engineering/website-analytics/SKILL.md)           | Set up or migrate Cloudflare Web Analytics, verify collection and private-page exclusions, and optionally connect search visibility reports. [Research and alternatives](research/website-analytics-skills-2026-11-06.md). |
+### Git
 
-## Productivity
+| Skill | What it does |
+| --- | --- |
+| [git-workflow](skills/engineering/git-workflow/SKILL.md) | Prepares task branches, pull requests and releases, and reports what is merged and deployed. |
+| [git-cleanup](skills/engineering/git-cleanup/SKILL.md) | Removes finished local branches and worktrees, and reports what it removed and why. |
 
-| Skill                                                               | Purpose                                                                                                                                                           |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [everything-search](skills/productivity/everything-search/SKILL.md) | Search the Windows Everything index and work with its query language, saved searches, GUI commands, and SDK. [Requirements and usage](docs/everything-search.md). |
-| [obsidian-cli](skills/productivity/obsidian-cli/SKILL.md)           | Operate Obsidian vaults through the official CLI. [Requirements and usage](docs/obsidian-cli.md).                                                                 |
+### Languages
 
-## Categories
+| Skill | What it does |
+| --- | --- |
+| [astral-python](skills/engineering/astral-python/SKILL.md) | Builds and maintains Python projects with uv, Ruff and ty, with one check command for agents and CI. |
+| [google-rust-guidelines](skills/engineering/google-rust-guidelines/SKILL.md) | Applies Google's Rust style guidance when writing, reviewing or designing Rust code. |
 
-Skills live at `skills/<category>/<skill-name>/SKILL.md`. Categories organize the repository and this catalog; installation still selects the skill's unique name. The Skills CLI discovers this nested layout. A category folder should contain skill directories, without its own `SKILL.md`.
+### Websites
 
-Start with Engineering and Productivity. Add a narrower category, such as Architecture or Rust, when the collection has skills that benefit from it. A skill has one canonical location, even when several topics apply. Category folders do not promise category filters in every agent's UI.
+| Skill | What it does |
+| --- | --- |
+| [ux-intent](skills/engineering/ux-intent/SKILL.md) | Decides where controls go, what to show or hide, labels, empty states and flow steps, so people can finish their tasks. |
+| [web-design-system](skills/engineering/web-design-system/SKILL.md) | Sets up or audits color tokens, light and dark themes, theme switching and layout components, with checks that catch hard-coded colors. |
+| [web-ui-accessibility](skills/engineering/web-ui-accessibility/SKILL.md) | **By name.** Designs or audits page sections and layouts for consistency, usability and WCAG 2.2 AA. |
+| [website-analytics](skills/engineering/website-analytics/SKILL.md) | Sets up Cloudflare Web Analytics, checks that it collects data and skips private pages, and can connect search reports. [Research](research/website-analytics-skills-2026-11-06.md). |
+
+### Productivity
+
+| Skill | What it does |
+| --- | --- |
+| [everything-search](skills/productivity/everything-search/SKILL.md) | Searches files and folders on Windows with Everything, and works with its queries, bookmarks, window and SDK. [Requirements](docs/everything-search.md). |
+| [obsidian-cli](skills/productivity/obsidian-cli/SKILL.md) | Reads, searches and edits Obsidian vaults through the official `obsidian` CLI. [Requirements](docs/obsidian-cli.md). |
 
 ## Add or update a skill
 
-Use a lowercase, hyphenated skill name and describe its purpose and activation conditions in `SKILL.md` frontmatter. Preserve the skill's invocation policy when moving it. Keep supporting files beside the skill and update this catalog when adding, removing, or moving one.
-
-## Consolidation
-
-This collection brings together the skills formerly maintained in `skills-making`, `everything-search-skill`, and `obsidian-cli`. The inherited Matt Pocock catalog and ticket-workflow customizations have been removed from the current collection. Existing Git history is preserved.
+Each skill has one folder at `skills/<category>/<name>/`. [The contributing guide](docs/contributing.md) covers naming, categories, supporting files and where this repository came from.
 
 ## License
 
-The repository's original material is [MIT licensed](LICENSE), except where a skill specifies otherwise. [Google Rust Guidelines](skills/engineering/google-rust-guidelines/references/sources.md) is an attributed adaptation under [CC BY 3.0](skills/engineering/google-rust-guidelines/LICENSE). The Obsidian CLI skill retains its [original copyright notice](skills/productivity/obsidian-cli/LICENSE). Source acknowledgments and third-party documentation links remain with each skill.
+The original material is [MIT licensed](LICENSE), except where a skill says otherwise. [Google Rust Guidelines](skills/engineering/google-rust-guidelines/references/sources.md) is an attributed adaptation under [CC BY 3.0](skills/engineering/google-rust-guidelines/LICENSE). The Obsidian CLI skill keeps its [original copyright notice](skills/productivity/obsidian-cli/LICENSE). Each skill keeps its own source acknowledgments.
