@@ -32,7 +32,7 @@ Add `--global` to install a skill for all your projects. The installer asks whic
 
 ## Skills
 
-Agents load a skill on their own when a task matches its description. Skills marked **by name** load only when you name them, for example `/web-ui-accessibility` in Claude Code or `$web-ui-accessibility` in Codex.
+Agents load a skill on their own when a task matches its description. Skills marked **by name** load only when you name them, for example `/agents-md-field-study` in Claude Code or `$agents-md-field-study` in Codex.
 
 ### Agent setup and guardrails
 
@@ -62,7 +62,7 @@ Agents load a skill on their own when a task matches its description. Skills mar
 | --- | --- |
 | [ux-intent](skills/engineering/ux-intent/SKILL.md) | Decides where controls go, what to show or hide, labels, empty states and flow steps, so people can finish their tasks. |
 | [web-design-system](skills/engineering/web-design-system/SKILL.md) | Sets up or audits color tokens, light and dark themes, theme switching and layout components, with checks that catch hard-coded colors. |
-| [web-ui-accessibility](skills/engineering/web-ui-accessibility/SKILL.md) | **By name.** Designs or audits page sections and layouts for consistency, usability and WCAG 2.2 AA. |
+| [web-ui-accessibility](skills/engineering/web-ui-accessibility/SKILL.md) | Builds and audits web UI for WCAG 2.2 AA: contrast, links, keyboard and focus, forms, motion and free automated checks, plus reusable page sections and layouts. |
 | [website-analytics](skills/engineering/website-analytics/SKILL.md) | Sets up Cloudflare Web Analytics, checks that it collects data and skips private pages, and can connect search reports. [Research](research/website-analytics-skills-2026-11-06.md). |
 
 ### Productivity
