@@ -1,82 +1,68 @@
 ---
 name: web-ui-accessibility
 description: >-
-  Design, improve, or audit reusable website sections, page layouts, cross-page
-  consistency, usability, and WCAG 2.2 AA accessibility.
-disable-model-invocation: true
+  Accessibility for websites and web apps (WCAG 2.2 AA): colour contrast, links,
+  keyboard and focus, forms, motion, and free automated checks. Use when
+  building, changing or auditing web UI, and for designing reusable page
+  sections and layouts.
 ---
-# Web UI and accessibility
+# Web accessibility
 
-Design, change, or audit websites and web apps for clear tasks, consistent behavior, mobile usability, and WCAG 2.2 AA accessibility. Use the current project's identity and design system. Project-specific evidence, publishing permissions, and delivery rules stay with the project.
+Build interfaces that people can see, read, operate and understand with any input or assistive technology. Target **WCAG 2.2 AA** (the current W3C Recommendation; WCAG 3 is still a draft). The standard and its Understanding pages are the source of truth; this skill tells you where to look and what usually goes wrong. Judge each element **in context**: the same visual treatment can be right in one place and a defect in another. The project's own design system and instructions win where they conflict; record why.
 
-## 1. Establish scope and reference
+## Where to look
 
-Choose **implement/change** or **audit/find** from the request. Identify the user's task, primary content and next action; inventory affected routes, page families, components, callers and states. Inspect existing tokens, components and project guidance before choosing replacements.
-
-Use current project decisions, authoritative tokens/components/templates, then an approved reference for the pattern. Record the reference and its scope. Where none exists, identify a provisional reference and explain the choice. A repeated accessibility defect remains a defect.
-
-For new pages, section reuse, CTA variants or page-family layout decisions, read [sections and layouts](references/sections-layouts.md). For the evidence behind those patterns or a brand-reference request, read [research basis](references/research-basis.md). For cross-page work, read [consistency](references/consistency.md). For layout or data presentation, read [layout and data](references/layout-data.md). For every interface change or accessibility audit, read [accessibility](references/accessibility.md) and identify applicable checks. These references are a starting set, not an exhaustive WCAG evaluation. For patterns beyond them, consult applicable W3C/WAI criteria and patterns. Fetch current library documentation through Context7 when available, or official documentation, before changing library behavior.
-
-When a needed component or section has no suitable project implementation, or the user requests premade starting points, read [registry starting points](references/registry-starting-points.md) before choosing external code.
-
-An audit inspects every requested page/state or marks it unavailable. Findings state expected pattern/reference, observed difference, reproducible evidence, user effect and narrow fix; distinguish defects, justified variants and uncertainty. An audit alone produces findings; implement within the requested scope.
-
-Done when mode, task, affected surfaces, reference and applicable checks are explicit. Preserve data meanings and supported interactions.
-
-## 2. Resolve hierarchy and layout
-
-Choose a page family from its task, then select only sections with real content. Distinguish foundations (tokens), components (bounded units), sections (groups serving a purpose), layouts (relationships and framing), and page instances (actual content). Reuse the responsible layer; a shared button alone does not make two CTA sections consistent.
-
-Before creating or changing a shared section, state its purpose, required and optional content, supported variants, responsive reading order and relevant states. Map equivalent uses to that contract. Extract repeated decisions into one implementation; let page content and destinations remain inputs. Add a variant for an evidenced task/content need, keeping semantics and interaction predictable.
-
-Map changed elements to shared rules:
-- Reuse semantic tokens for equivalent text, surfaces, actions, statuses, spacing, type and motion.
-- Reuse existing components and supported variants; inspect local props and CSS overrides.
-- Follow the page family's shell, navigation, footer, gutters and responsive conventions.
-- Equivalent actions share labels, triggers, states, focus, feedback and recovery; different outcomes have distinct names.
-
-Explain the task or accessibility gap before adding a variant. Record shared decisions beside existing project guidance. Fix shared defects at their responsible layer and local misuse locally; check affected consumers proportionately. Consistency means a shared visual and behavioral language, with task-specific compositions where useful.
-
-Lead with the task's primary content and useful action. Keep related labels, values, units and comparisons together. Give groups more space than elements within them. Start with a single-column mobile flow, adding columns when content fits; align DOM and visual reading order. Keep essential instructions, conclusions and material uncertainty visible; disclose secondary detail under specific labels. Preserve readable secondary text and flexible containers.
-
-Done when the chosen page family serves the task, repeated sections use shared contracts or explained exceptions, primary content is clear at phone width, visualizations answer evidenced questions, and supporting information remains accessible.
-
-## 3. Make interactions predictable
-
-Classify each changed surface by its outcome before styling:
-
-| Outcome | Treatment |
+| Need | Source |
 | --- | --- |
-| Read a metric, badge, status or legend | Informational content with ordinary reading behavior; action cues belong to real controls. |
-| Reach a page, section, source or file | Descriptive link with a real destination and normal browser behavior. |
-| Execute a command or change state | Labeled button; native selection control for choosing values. |
-| Reveal supporting content | Native details/summary or complete WAI disclosure pattern. |
-| Inspect chart data | Optional touch/keyboard inspection with equivalent values available without hover; navigation is a separate explicit action. |
+| What a criterion requires, with sufficient techniques | [WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/) |
+| Intent, edge cases and what passes or fails | [Understanding WCAG 2.2](https://www.w3.org/WAI/WCAG22/Understanding/) |
+| Concrete techniques and known failures | [WCAG 2.2 Techniques](https://www.w3.org/WAI/WCAG22/Techniques/) |
+| Keyboard and ARIA behaviour for widgets (menus, tabs, dialogs, comboboxes) | [ARIA Authoring Practices patterns](https://www.w3.org/WAI/ARIA/apg/patterns/) |
+| Which ARIA is allowed on which HTML element | [ARIA in HTML](https://www.w3.org/TR/html-aria/) |
+| How-to guides for images, forms, tables, menus, carousels | [WAI tutorials](https://www.w3.org/WAI/tutorials/), [MDN Accessibility](https://developer.mozilla.org/en-US/docs/Web/Accessibility) |
+| A quick manual review, or a structured audit | [Easy Checks](https://www.w3.org/WAI/test-evaluate/preliminary/), [WCAG-EM](https://www.w3.org/TR/wcag-em-2/) |
 
-Make actions recognizable before hover. For paragraph-link or navigation-link styling, apply [link recognition](references/accessibility.md#link-recognition) before acting on scanner underline warnings. Use specific labels and consistent terms. Pair unfamiliar icons with visible text; name icon-only controls by purpose. Expose current, selected and expanded states visually and programmatically.
+Read the Understanding page before deciding a borderline case, and cite the criterion number in findings. For library or framework behaviour, read its current docs.
 
-A card with one destination can use a title link or appropriate enclosing link. Several actions need separate controls, with interactive elements outside enclosing links. Preserve browser Back. Use tabs, command menus or dialogs when warranted, implementing their complete keyboard, focus and dismissal patterns. Ordinary navigation links retain link semantics.
+## Build it right first
 
-Define applicable resting, hover, focus, pressed, selected/expanded, disabled, loading, empty, error and success states. Delayed commands need visible progress, duplicate-activation handling and accurate outcomes. Preserve entered data, filters and focus through errors; keep recovery in context. Prefer undo for reversible work and proportionate confirmation for significant irreversible actions.
+- **Native HTML first.** Use `<a>` for destinations, `<button>` for actions, `<label>` for inputs, headings in order, landmarks, lists and tables for their real meaning. Add ARIA only where HTML has no equivalent, and then follow the APG pattern completely.
+- **Every action is recognisable and reachable** by keyboard and touch without hover. Focus is visible (2.4.7) and not hidden behind sticky headers (2.4.11). Targets are at least 24×24 CSS px or spaced apart (2.5.8); links inside sentences are exempt. 44×44 is better for primary controls.
+- **Text alternatives.** Meaningful images get alt text that says what the image conveys; decorative images get `alt=""`.
+- **Forms** keep visible labels in the accessible name, say what went wrong and how to fix it (3.3.1–3.3.3), keep what was entered, and don't ask for it twice (3.3.7).
+- **Layouts survive** 320 CSS px width without sideways scrolling (1.4.10), 200% text (1.4.4) and user text-spacing overrides (1.4.12).
+- **Motion** respects `prefers-reduced-motion`; nothing flashes more than three times a second.
+- **States** (current page, selected, expanded, error) show with more than colour and are exposed to assistive technology.
 
-Keep essential work available without hover, long press or dragging alone. For popups, check touch/keyboard access, persistence, dismissal and viewport edges; a popup containing controls needs an interactive pattern. Read the relevant [WAI APG pattern](https://www.w3.org/WAI/ARIA/apg/patterns/) before custom interaction work. APG tooltip advice lacks task-force consensus; validate implementation against WCAG and actual browser/assistive-technology behavior.
+## Colour contrast
 
-Apple HIG and Samsung One UI may inform grouping, reachability, feedback and recovery; HTML semantics and WCAG govern web adaptation. Preserve browser conventions and site identity. Native pt/dp measurements and component rules are not CSS requirements.
+Use the WCAG 2 contrast ratio for compliance:
 
-Done when every apparent action has a useful predictable result, matching semantics and feedback; informational surfaces have ordinary reading cues.
+- Body text: **4.5:1**. Large text (24px, or about 18.7px bold): **3:1** (1.4.3).
+- Meaningful non-text parts (input borders, focus rings, icons that carry meaning, chart marks): **3:1** against what's next to them (1.4.11).
+- Check every state (rest, hover, focus, selected, disabled-but-readable, error) in every theme, using the rendered colours, including transparency and text over images or gradients.
 
-## 4. Implement and verify accessibility
+APCA is not part of any W3C Recommendation, and the WCAG 3 draft leaves its contrast method undecided. Use APCA only as an extra readability hint, never as a pass. Check contrast **deterministically**: test design-token pairs with a script, and rendered pages with axe (see [testing](references/testing.md)).
 
-Apply the relevant [accessibility checklist](references/accessibility.md), including contrast measured from actual rendered pairs and states. Target WCAG 2.2 AA including level A. Treat 44×44 CSS px standalone controls and reduced motion as recommended practices beyond AA minimums, with inline prose links assessed in context.
+## Links
 
-Discover the project's checks and their prerequisites; reuse existing accessibility, responsive, chart and interaction tests. Extend checks for meaningful gaps introduced by the change. Compare shared patterns against their reference and sibling consumers under equivalent viewport, theme, data and interaction states. Follow the consistency reference's proportional regression guidance.
+The question is always: can someone tell this is a link without relying on colour alone (1.4.1)?
 
-For site audits and site-quality fixes, run SquirrelScan locally when installed, following the [local scan workflow](references/automation.md#local-squirrelscan). When adding accessibility tooling or verifying a UI change, read [automated checks and setup](references/automation.md). It assigns Playwright/axe, Astro Audit, accessibility linting, and Accessibility Insights to their automated or manual roles, with a fast default gate and explicit completion evidence. Reuse the project's installed commands before introducing another runner.
+- **Links inside a sentence or paragraph:** underline them. That's the simplest reliable cue. The alternative is a link colour with at least 3:1 contrast against the surrounding text ([G183](https://www.w3.org/WAI/WCAG22/Techniques/general/G183)). Removing the underline so that only colour marks the link is a known failure ([F73](https://www.w3.org/WAI/WCAG22/Techniques/failures/F73)).
+- **Standalone links** (navigation, menus, footer lists, a phone number or email under its own heading, social links, card titles, buttons) are recognisable by placement, grouping and styling. A permanent underline is optional; adding one on hover and focus is a good touch. Pick by what reads cleanly.
+- Link text says where it goes (2.4.4). "Get directions in Google Maps" beats "click here".
+- An automated "link without underline" warning is something to review in context, not an order to underline everything.
 
-Inspect 320 CSS px, a common phone width, intermediate width and desktop with supporting details expanded. Check 200% text, actual 400% browser zoom when available, simultaneous text-spacing overrides, long content and relevant empty/error/selected states. Inspect clipping and reading order as well as overflow. Exercise keyboard navigation, visible and unobscured focus, disclosures, reduced motion and forced colors; check screen-reader announcements and real mobile behavior when available.
+## Verify
 
-For interactions, check cues before hover, touch without hover, delayed/repeated activation, failure/recovery, Back and focus on popup open/close. When representative users are available, ask them to identify an action and predict its result, complete the task and recover from an applicable error. Record confusion as evidence for revision. Automated checks and visual cleanliness alone do not establish intuitiveness.
+Automated tools catch only part of the problems: a 2017 GOV.UK audit found the best tool caught about 40% of planted barriers. Combine tools with a short manual pass:
 
-Use prior validation to locate checks and known limitations, never as evidence for a new revision. For downloadable/offline interfaces, verify the actual delivery artifact and its supported JavaScript/network conditions under project rules.
+1. Run the project's existing accessibility checks. To add or choose tools, read [testing](references/testing.md), which covers free, open-source lint, browser-test, contrast and manual tools.
+2. Tab through the changed screens: everything reachable, focus visible, order logical, and menus or dialogs close with Escape and return focus.
+3. View at 320 px wide and at 200% zoom, in light and dark themes and with reduced motion.
 
-Done for implementation when shared rules or explained exceptions hold, observed regressions are fixed, relevant checks pass, and actual results and unavailable checks are recorded beside the work. Done for audit when requested scope is accounted for and findings distinguish defects from intentional differences. Sampling cannot establish whole-site consistency. Instructions guide the agent; only executed checks provide test evidence. Claim WCAG AA as a target unless a complete evaluation supports conformance.
+Report what you ran and its results separately from what you only inspected. "WCAG 2.2 AA" is the target; claim conformance only after a full evaluation.
+
+## Page sections and layouts
+
+For new pages, reusable sections, calls to action or cross-page consistency, read [sections and layouts](references/sections-layouts.md) and, as needed, [consistency](references/consistency.md), [layout and data](references/layout-data.md), [registry starting points](references/registry-starting-points.md) and [research basis](references/research-basis.md).

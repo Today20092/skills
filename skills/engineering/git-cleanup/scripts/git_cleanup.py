@@ -184,8 +184,9 @@ def worktree_blocker(wt, primary, here):
     return None
 
 
-def classify(repo, base, min_age, discard=()):
+def classify(repo, base, min_age, discard=(), keep=()):
     wts = worktrees(repo)
+    kept_paths = {norm(k) for k in keep}
     primary = wts[0]["path"] if wts else repo
     here = norm(git(os.getcwd(), "rev-parse", "--show-toplevel").stdout.strip())
     by_branch = {wt["branch"]: wt for wt in wts if "branch" in wt}
@@ -215,6 +216,9 @@ def classify(repo, base, min_age, discard=()):
             continue
         wt = by_branch.get("refs/heads/" + branch)
         label = f"branch {branch}" + (f" + worktree {wt['path']}" if wt else "")
+        if branch in keep or (wt and norm(wt["path"]) in kept_paths):
+            add("keep", label, "kept by --keep")
+            continue
         blocker = worktree_blocker(wt, primary, here) if wt else None
         if blocker:
             add("keep", label, blocker)
@@ -255,7 +259,9 @@ def classify(repo, base, min_age, discard=()):
             continue
         label = f"detached worktree {wt['path']}"
         blocker = worktree_blocker(wt, primary, here)
-        if blocker:
+        if norm(wt["path"]) in kept_paths:
+            add("keep", label, "kept by --keep")
+        elif blocker:
             add("keep", label, blocker)
         elif evidence(repo, base, wt["HEAD"], None)[0]:
             add(
@@ -304,7 +310,7 @@ def build(repos, args):
             (
                 repo,
                 out(repo, "rev-parse", base),
-                classify(repo, base, args.min_age, args.discard),
+                classify(repo, base, args.min_age, args.discard, args.keep),
                 stale,
             )
         )
@@ -324,6 +330,13 @@ def main():
         default=[],
         metavar="BRANCH",
         help="include a named branch even without merge evidence; preview and approval required",
+    )
+    ap.add_argument(
+        "--keep",
+        action="append",
+        default=[],
+        metavar="BRANCH_OR_PATH",
+        help="exclude a branch or worktree path from removal; repeatable",
     )
     ap.add_argument(
         "--min-age",
