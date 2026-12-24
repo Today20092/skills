@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ambition Pass"
+  short_description: "Aim for a 10-100x gain and keep what holds"
+  default_prompt: "Use $ambition to make this project's slowest path 100x faster, and keep only the gains a benchmark proves."
+
+policy:
+  allow_implicit_invocation: false

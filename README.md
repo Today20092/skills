@@ -42,6 +42,12 @@ Agents load a skill on their own when a task matches its description. Skills mar
 | [agent-facing-tools](skills/engineering/agent-facing-tools/SKILL.md) | Designs or reviews CLIs, MCP servers, APIs and agent docs whose user is a coding agent. |
 | [agents-md-field-study](skills/engineering/agents-md-field-study/SKILL.md) | **By name.** Reviews a project's `AGENTS.md` files for missing and outdated guidance, then applies the changes you choose. |
 
+### Optimization
+
+| Skill | What it does |
+| --- | --- |
+| [ambition](skills/engineering/ambition/SKILL.md) | **By name.** Makes an agent aim for a 10-100x gain on a project, pipeline, design or skill, push past the first small wins, and keep only the gains that hold up. |
+
 ### Git
 
 | Skill | What it does |
