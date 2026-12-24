@@ -46,7 +46,7 @@ Agents load a skill on their own when a task matches its description. Skills mar
 
 | Skill | What it does |
 | --- | --- |
-| [ambition](skills/engineering/ambition/SKILL.md) | **By name.** Asks for a 10-100x gain on a metric, project or skill, then keeps only the gains a benchmark proves and adds checks that hold them. [Companion skills](docs/ambition.md). |
+| [ambition](skills/engineering/ambition/SKILL.md) | **By name.** Makes an agent aim for a 10-100x gain on a project, pipeline, design or skill, push past the first small wins, and keep only the gains that hold up. |
 
 ### Git
 
